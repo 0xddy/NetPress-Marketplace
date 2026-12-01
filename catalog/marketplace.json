@@ -1,0 +1,147 @@
+{
+  "schema": "netpress-marketplace-public-catalog/v1",
+  "repository": "0xddy/NetPress-Marketplace",
+  "marketplaceBaseUrl": "https://0xddy.github.io/NetPress-Marketplace/marketplace/v1/",
+  "categories": [
+    {
+      "id": "performance",
+      "name": "性能优化",
+      "nameEn": "Performance"
+    },
+    {
+      "id": "seo",
+      "name": "SEO 与流量",
+      "nameEn": "SEO & Traffic"
+    },
+    {
+      "id": "security",
+      "name": "安全与反垃圾",
+      "nameEn": "Security & Anti-Spam"
+    },
+    {
+      "id": "search",
+      "name": "搜索增强",
+      "nameEn": "Search"
+    },
+    {
+      "id": "communication",
+      "name": "邮件与通知",
+      "nameEn": "Mail & Messaging"
+    },
+    {
+      "id": "developer",
+      "name": "开发与诊断",
+      "nameEn": "Developer Tools"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "netpress.antispam",
+      "category": "security",
+      "tags": [
+        "antispam",
+        "spam",
+        "comments",
+        "akismet",
+        "反垃圾",
+        "评论安全"
+      ],
+      "featured": true
+    },
+    {
+      "id": "netpress.mailer",
+      "category": "communication",
+      "tags": [
+        "mail",
+        "smtp",
+        "resend",
+        "sendgrid",
+        "邮件",
+        "发信"
+      ],
+      "featured": true
+    },
+    {
+      "id": "netpress.meilisearch",
+      "category": "search",
+      "tags": [
+        "meilisearch",
+        "search",
+        "全文搜索",
+        "分词"
+      ],
+      "featured": false
+    },
+    {
+      "id": "netpress.memcached-cache",
+      "category": "performance",
+      "tags": [
+        "memcached",
+        "cache",
+        "对象缓存",
+        "输出缓存"
+      ],
+      "featured": false
+    },
+    {
+      "id": "netpress.query-monitor",
+      "category": "developer",
+      "tags": [
+        "debug",
+        "sql",
+        "profiler",
+        "诊断",
+        "性能分析"
+      ],
+      "featured": false
+    },
+    {
+      "id": "netpress.redirection",
+      "category": "seo",
+      "tags": [
+        "redirect",
+        "301",
+        "404",
+        "重定向",
+        "迁移"
+      ],
+      "featured": true
+    },
+    {
+      "id": "netpress.redis-cache",
+      "category": "performance",
+      "tags": [
+        "redis",
+        "cache",
+        "对象缓存",
+        "输出缓存"
+      ],
+      "featured": false
+    },
+    {
+      "id": "netpress.seo-tools",
+      "category": "seo",
+      "tags": [
+        "seo",
+        "sitemap",
+        "schema",
+        "搜索引擎优化",
+        "站点地图"
+      ],
+      "featured": true
+    },
+    {
+      "id": "netpress.turbo-cache",
+      "category": "performance",
+      "tags": [
+        "cache",
+        "performance",
+        "lcp",
+        "缓存",
+        "静态化",
+        "加速"
+      ],
+      "featured": true
+    }
+  ]
+}

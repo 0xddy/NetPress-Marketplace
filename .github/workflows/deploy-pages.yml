@@ -1,0 +1,77 @@
+name: Deploy Marketplace Index
+
+on:
+  workflow_dispatch:
+    inputs:
+      generation:
+        description: "可选索引代次标识（默认使用当前 Run ID）"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "catalog/**"
+      - "scripts/**"
+      - ".github/workflows/deploy-pages.yml"
+
+concurrency:
+  group: marketplace-pages-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  pages:
+    name: 全量重建并部署应用市场静态索引
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 拉取全部已发布 Release 的 release-manifest.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/build-index.py fetch-manifests \
+            --catalog catalog/marketplace.json \
+            --repo "${{ github.repository }}" \
+            --output-dir _site_manifests
+
+      - name: 全量重建静态市场索引（含不可变锁冲突门禁）
+        run: |
+          GEN="${{ inputs.generation }}"
+          if [ -z "$GEN" ]; then
+            GEN="${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          fi
+          mkdir -p _site/marketplace/v1
+          python3 scripts/build-index.py build-index \
+            --catalog catalog/marketplace.json \
+            --manifests-dir _site_manifests \
+            --output-dir _site/marketplace/v1 \
+            --generation "$GEN"
+          touch _site/.nojekyll
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head><meta charset="utf-8"><title>NetPress 官方应用市场索引</title></head>
+          <body>
+            <h1>NetPress 官方应用市场静态索引</h1>
+            <p>客户端索引入口：<a href="./marketplace/v1/index.json"><code>marketplace/v1/index.json</code></a></p>
+          </body>
+          </html>
+          HTML
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
