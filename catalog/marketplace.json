@@ -46,7 +46,8 @@
         "反垃圾",
         "评论安全"
       ],
-      "featured": true
+      "featured": true,
+      "icon": "icons/netpress.antispam.png"
     },
     {
       "id": "netpress.mailer",
@@ -59,7 +60,8 @@
         "邮件",
         "发信"
       ],
-      "featured": true
+      "featured": true,
+      "icon": "icons/netpress.mailer.png"
     },
     {
       "id": "netpress.meilisearch",
@@ -70,7 +72,8 @@
         "全文搜索",
         "分词"
       ],
-      "featured": false
+      "featured": false,
+      "icon": "icons/netpress.meilisearch.png"
     },
     {
       "id": "netpress.memcached-cache",
@@ -81,7 +84,8 @@
         "对象缓存",
         "输出缓存"
       ],
-      "featured": false
+      "featured": false,
+      "icon": "icons/netpress.memcached-cache.png"
     },
     {
       "id": "netpress.query-monitor",
@@ -93,7 +97,8 @@
         "诊断",
         "性能分析"
       ],
-      "featured": false
+      "featured": false,
+      "icon": "icons/netpress.query-monitor.png"
     },
     {
       "id": "netpress.redirection",
@@ -105,7 +110,8 @@
         "重定向",
         "迁移"
       ],
-      "featured": true
+      "featured": true,
+      "icon": "icons/netpress.redirection.png"
     },
     {
       "id": "netpress.redis-cache",
@@ -116,7 +122,8 @@
         "对象缓存",
         "输出缓存"
       ],
-      "featured": false
+      "featured": false,
+      "icon": "icons/netpress.redis-cache.png"
     },
     {
       "id": "netpress.seo-tools",
@@ -128,7 +135,8 @@
         "搜索引擎优化",
         "站点地图"
       ],
-      "featured": true
+      "featured": true,
+      "icon": "icons/netpress.seo-tools.png"
     },
     {
       "id": "netpress.turbo-cache",
@@ -141,7 +149,8 @@
         "静态化",
         "加速"
       ],
-      "featured": true
+      "featured": true,
+      "icon": "icons/netpress.turbo-cache.png"
     }
   ]
 }
