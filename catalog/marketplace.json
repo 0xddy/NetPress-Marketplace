@@ -151,6 +151,21 @@
       ],
       "featured": true,
       "icon": "icons/netpress.turbo-cache.png"
+    },
+    {
+      "id": "netpress.web-monitor",
+      "category": "developer",
+      "tags": [
+        "monitor",
+        "debug",
+        "ui",
+        "performance",
+        "浏览器监控",
+        "巡检",
+        "诊断"
+      ],
+      "featured": false,
+      "icon": "icons/netpress.web-monitor.png"
     }
   ]
 }
