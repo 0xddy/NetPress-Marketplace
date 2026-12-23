@@ -166,6 +166,22 @@
       ],
       "featured": false,
       "icon": "icons/netpress.web-monitor.png"
+    },
+    {
+      "id": "netpress.wordpress-login",
+      "category": "security",
+      "tags": [
+        "wordpress",
+        "login",
+        "password",
+        "migration",
+        "phpass",
+        "bcrypt",
+        "登录兼容",
+        "密码迁移"
+      ],
+      "featured": false,
+      "icon": "icons/netpress.wordpress-login.png"
     }
   ]
 }
