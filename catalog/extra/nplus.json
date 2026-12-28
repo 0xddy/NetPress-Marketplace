@@ -1,0 +1,72 @@
+{
+  "schema": "netpress-marketplace-extra-catalog/v1",
+  "sourceRepository": "0xddy/NPlus",
+  "verified": true,
+  "categories": [
+    {
+      "id": "media",
+      "name": "媒体与存储",
+      "nameEn": "Media & Storage"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "netpress.login-guard",
+      "category": "security",
+      "tags": [
+        "login",
+        "security",
+        "mmdb",
+        "geoip",
+        "account-sharing",
+        "登录监测",
+        "账号共享",
+        "风控"
+      ],
+      "featured": true,
+      "repository": "0xddy/NPlus",
+      "verified": true,
+      "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/LoginGuard"
+    },
+    {
+      "id": "netpress.cloud-media",
+      "category": "media",
+      "tags": [
+        "s3",
+        "r2",
+        "oss",
+        "cos",
+        "cdn",
+        "storage",
+        "media",
+        "云存储",
+        "对象存储",
+        "媒体同步"
+      ],
+      "featured": true,
+      "repository": "0xddy/NPlus",
+      "verified": true,
+      "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/CloudMedia"
+    },
+    {
+      "id": "netpress.dbo",
+      "category": "developer",
+      "tags": [
+        "database",
+        "dbo",
+        "sql",
+        "sqlite",
+        "postgres",
+        "mysql",
+        "cleanup",
+        "数据库管理",
+        "SQL控制台",
+        "数据清理"
+      ],
+      "featured": true,
+      "repository": "0xddy/NPlus",
+      "verified": true,
+      "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/Dbo"
+    }
+  ]
+}
