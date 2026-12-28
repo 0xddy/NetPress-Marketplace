@@ -23,7 +23,7 @@
         "账号共享",
         "风控"
       ],
-      "featured": true,
+      "featured": false,
       "repository": "0xddy/NPlus",
       "verified": true,
       "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/LoginGuard",
@@ -44,7 +44,7 @@
         "对象存储",
         "媒体同步"
       ],
-      "featured": true,
+      "featured": false,
       "repository": "0xddy/NPlus",
       "verified": true,
       "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/CloudMedia",
