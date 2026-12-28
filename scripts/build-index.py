@@ -127,8 +127,59 @@ def cmd_fetch_manifests(args: argparse.Namespace) -> int:
     return 0
 
 
+def load_merged_catalog(catalog_path: Path) -> dict[str, Any]:
+    base = json.loads(catalog_path.read_text(encoding="utf-8"))
+    categories: list[dict[str, Any]] = list(base.get("categories") or [])
+    category_ids = {str(c["id"]) for c in categories if isinstance(c, dict) and c.get("id")}
+    plugins: list[dict[str, Any]] = []
+    seen_plugin_ids: set[str] = set()
+
+    for p in base.get("plugins") or []:
+        if p.get("channel", "marketplace") != "marketplace":
+            continue
+        pid = str(p["id"])
+        if pid in seen_plugin_ids:
+            raise SystemExit(f"ERROR: 市场目录存在重复插件 ID：{pid}（{catalog_path}）")
+        seen_plugin_ids.add(pid)
+        plugins.append(dict(p))
+
+    extra_dir = catalog_path.parent / "extra"
+    if extra_dir.is_dir():
+        for extra_file in sorted(extra_dir.glob("*.json")):
+            extra = json.loads(extra_file.read_text(encoding="utf-8"))
+            for c in extra.get("categories") or []:
+                cid = str(c.get("id") or "")
+                if cid and cid not in category_ids:
+                    categories.append(dict(c))
+                    category_ids.add(cid)
+            default_repo = extra.get("sourceRepository") or extra.get("repository")
+            has_default_verified = "verified" in extra
+            default_verified = bool(extra.get("verified", True))
+            for raw_p in extra.get("plugins") or []:
+                if raw_p.get("channel", "marketplace") != "marketplace":
+                    continue
+                pid = str(raw_p["id"])
+                if pid in seen_plugin_ids:
+                    raise SystemExit(f"ERROR: 扩展市场目录存在重复插件 ID：{pid}（{extra_file}）")
+                seen_plugin_ids.add(pid)
+                entry = dict(raw_p)
+                if not entry.get("repository") and default_repo:
+                    entry["repository"] = default_repo
+                if "verified" not in entry and has_default_verified:
+                    entry["verified"] = default_verified
+                plugins.append(entry)
+
+    return {
+        **base,
+        "categories": categories,
+        "plugins": plugins,
+    }
+
+
 def cmd_build_index(args: argparse.Namespace) -> int:
-    catalog = json.loads(Path(args.catalog).read_text(encoding="utf-8"))
+    catalog_path = Path(args.catalog)
+    catalog = load_merged_catalog(catalog_path)
+    valid_categories = {str(c["id"]) for c in catalog["categories"] if c.get("id")}
     meta_by_id = {p["id"]: p for p in catalog["plugins"] if p.get("channel", "marketplace") == "marketplace"}
     manifests_dir = Path(args.manifests_dir)
     out_dir = Path(args.output_dir)
@@ -171,17 +222,29 @@ def cmd_build_index(args: argparse.Namespace) -> int:
 
     for pid in sorted(grouped):
         meta = meta_by_id[pid]
+        category = str(meta.get("category") or "")
+        if category not in valid_categories:
+            raise SystemExit(f"ERROR: 插件 {pid} 使用了未定义的分类：{category}")
         versions_raw = sorted(grouped[pid], key=lambda x: SemVer.parse(x["version"]).sort_key(), reverse=True)
         latest_item = versions_raw[0]
         latest_manifest = latest_item["manifest"]
 
-        homepage = latest_manifest.get("homepage") or f"https://github.com/{catalog['repository']}"
+        repo_ref = str(meta.get("repository") or catalog["repository"])
+        repo_url = repo_ref if repo_ref.startswith(("https://", "http://")) else f"https://github.com/{repo_ref}"
+        if not is_safe_http_url(repo_url):
+            raise SystemExit(f"ERROR: 不安全的 repository 地址 ({pid}): {repo_url}")
+
+        homepage = latest_manifest.get("homepage") or meta.get("homepage") or repo_url
         if not is_safe_http_url(homepage):
             raise SystemExit(f"ERROR: 不安全的 homepage 地址 ({pid}): {homepage}")
 
+        verified = bool(meta.get("verified", True))
+
         icon_rel: str | None = None
         if meta.get("icon"):
-            icon_path = ROOT / "catalog" / meta["icon"]
+            icon_path = catalog_path.parent / meta["icon"]
+            if not icon_path.is_file():
+                icon_path = ROOT / "catalog" / meta["icon"]
             if icon_path.is_file():
                 png_bytes = validate_png_icon(icon_path)
                 icon_hash = hashlib.sha256(png_bytes).hexdigest()[:12]
@@ -209,6 +272,7 @@ def cmd_build_index(args: argparse.Namespace) -> int:
                 {
                     **common,
                     "description": m.get("description") or "",
+                    "descriptionEn": item.get("descriptionEn") or None,
                     "authors": m.get("authors") or [],
                     "license": m.get("license"),
                     "homepage": m.get("homepage") if is_safe_http_url(m.get("homepage")) else None,
@@ -228,14 +292,15 @@ def cmd_build_index(args: argparse.Namespace) -> int:
             "kind": "plugin",
             "name": latest_manifest.get("name") or pid,
             "description": latest_manifest.get("description") or "",
+            "descriptionEn": latest_item.get("descriptionEn") or None,
             "authors": latest_manifest.get("authors") or [],
             "license": latest_manifest.get("license"),
             "homepage": homepage,
-            "repository": f"https://github.com/{catalog['repository']}",
-            "category": meta["category"],
+            "repository": repo_url,
+            "category": category,
             "tags": meta.get("tags") or [],
             "iconUrl": icon_rel,
-            "verified": True,
+            "verified": verified,
             "featured": bool(meta.get("featured", False)),
             "versions": detail_versions,
         }
@@ -252,13 +317,14 @@ def cmd_build_index(args: argparse.Namespace) -> int:
                 "kind": "plugin",
                 "name": detail_doc["name"],
                 "description": detail_doc["description"],
+                "descriptionEn": detail_doc["descriptionEn"],
                 "authors": detail_doc["authors"],
                 "license": detail_doc["license"],
                 "homepage": homepage,
-                "category": meta["category"],
+                "category": category,
                 "tags": meta.get("tags") or [],
                 "iconUrl": icon_rel,
-                "verified": True,
+                "verified": verified,
                 "featured": bool(meta.get("featured", False)),
                 "detailUrl": f"plugins/{detail_filename}",
                 "detailSha256": detail_sha,
