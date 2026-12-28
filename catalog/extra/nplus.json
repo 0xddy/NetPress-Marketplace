@@ -26,7 +26,8 @@
       "featured": true,
       "repository": "0xddy/NPlus",
       "verified": true,
-      "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/LoginGuard"
+      "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/LoginGuard",
+      "icon": "icons/netpress.login-guard.png"
     },
     {
       "id": "netpress.cloud-media",
@@ -46,7 +47,8 @@
       "featured": true,
       "repository": "0xddy/NPlus",
       "verified": true,
-      "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/CloudMedia"
+      "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/CloudMedia",
+      "icon": "icons/netpress.cloud-media.png"
     },
     {
       "id": "netpress.dbo",
@@ -66,7 +68,8 @@
       "featured": true,
       "repository": "0xddy/NPlus",
       "verified": true,
-      "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/Dbo"
+      "homepage": "https://github.com/0xddy/NPlus/tree/main/plugins/Dbo",
+      "icon": "icons/netpress.dbo.png"
     }
   ]
 }
