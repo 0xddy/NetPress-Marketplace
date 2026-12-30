@@ -202,6 +202,8 @@ def cmd_build_index(args: argparse.Namespace) -> int:
                 raise SystemExit(f"ERROR: 非法 sha256 ({pid} {ver}): {sha}")
             if not dl.startswith("https://"):
                 raise SystemExit(f"ERROR: downloadUrl 必须为 https ({pid} {ver}): {dl}")
+            if "/releases/download/untagged-" in dl:
+                raise SystemExit(f"ERROR: downloadUrl 包含失效的 Draft 路径 untagged-* ({pid} {ver}): {dl}")
             key = (kind, pid, ver)
             if key in locked:
                 prev = locked[key]
